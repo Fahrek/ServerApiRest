@@ -68,31 +68,51 @@ public class SecurityConfig {
                 .requestMatchers("/auth/login", "/auth/register").permitAll() 
                 // Acceso publico a las imagenes de los recursos
                 .requestMatchers("/juegos/imagen/**").permitAll()
+                // Permitir acceso a la documentación de Swagger
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 
                 // 2. ENDPOINTS COMPARTIDOS (USER y ADMIN)
                 // Cualquier usuario logeado puede consultar el catálogo
                 .requestMatchers(HttpMethod.GET, "/juegos/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.GET, "/categorias/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/turnos/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/mesas/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.POST, "/reservas/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.POST, "/reservas/mis-reservas/**").hasAnyRole("USER", "ADMIN")
                     
                 // El Logout requiere estar autenticado (tener Token)
                 .requestMatchers("/auth/logout").authenticated()
 
                 // 3. ENDPOINTS EXCLUSIVOS (Solo ADMIN)
-                // Gestión de juegos (Crear, Editar, Borrar)
+                // Gestión de juegos (crear, editar, borrar)
                 .requestMatchers(HttpMethod.POST, "/juegos/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/juegos/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/juegos/**").hasRole("ADMIN")
                     
-                // Gestión de categorías (Crear, Editar, Borrar)
+                // Gestión de categorías (crear, editar, borrar)
                 .requestMatchers(HttpMethod.POST, "/categorias/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/categorias/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/categorias/**").hasRole("ADMIN") 
                     
-                // Gestion de usuarios (Listar, Crear, Editar, Borrar)
+                // Gestion de usuarios (listar, crear, editar, borrar)
                 .requestMatchers(HttpMethod.GET, "/usuarios/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/usuarios/**").hasRole("ADMIN")    
                 .requestMatchers(HttpMethod.PUT, "/usuarios/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/usuarios/**").hasRole("ADMIN")
+                    
+                // Gestion de turnos (crear, editar, borrar)
+                .requestMatchers(HttpMethod.POST, "/turnos/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/turnos/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/turnos/**").hasRole("ADMIN")
+                    
+                // Gestión de MESAS (crear, editar, borrar)
+                .requestMatchers(HttpMethod.POST, "/mesas/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/mesas/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/mesas/**").hasRole("ADMIN")
+                    
+                    // Gestion de reservas
+                    .requestMatchers(HttpMethod.GET, "/reservas").hasRole("ADMIN")
+                    
                 // 4. SEGURIDAD POR DEFECTO
                 .anyRequest().authenticated()
             )

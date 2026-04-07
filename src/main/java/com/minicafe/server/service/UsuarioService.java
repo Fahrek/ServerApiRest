@@ -39,11 +39,11 @@ public class UsuarioService {
      * @return El usuario ya guardado en la BD con la contrasenya ya cifrada
      */
     public Usuario registrarUsuario(Usuario usuario) {
-        // Ciframos la contraseña antes de guardarla
+        // Cifrar la contraseña antes de guardarla
         String passwordCifrada = passwordEncoder.encode(usuario.getPassword());
         usuario.setPassword(passwordCifrada);
         
-        // Guardamos el usuario en la base de datos
+        // Guardar el usuario en la base de datos
         return usuarioRepository.save(usuario);
     }
     
@@ -56,9 +56,9 @@ public class UsuarioService {
      * @return El objeto {@link Usuario} si los datos son correctos; null en el caso contrario.
      */
     public Usuario login(String nombre, String passwordPlana){
-        // Buscamos al usuario por nombre en la base de datos
+        // Buscar al usuario por nombre en la base de datos
         return usuarioRepository.findByNombre(nombre)
-                // filter comprueba si la clave que envian coincide con la de BD
+                // Comprueba si la clave que envian coincide con la de BD
                 .filter(user -> passwordEncoder.matches(passwordPlana, user.getPassword()))
                 // Si no coincide o no existe, devuelve null
                 .orElse(null);

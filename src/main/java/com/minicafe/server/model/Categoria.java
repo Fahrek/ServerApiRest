@@ -6,6 +6,7 @@ package com.minicafe.server.model;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import java.util.List;
 import lombok.AllArgsConstructor;
@@ -22,13 +23,16 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Schema(description = "Modelo que representa una categoria de juegos")
 public class Categoria {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "ID de la categoria", accessMode = Schema.AccessMode.READ_ONLY)
     private Long id;
     
     @Column(unique = true, nullable = false)
+    @Schema(description = "Nombre de la categoria", example = "Estrategia")
     private String nombre;
     
     /**
@@ -37,6 +41,7 @@ public class Categoria {
      */
     @OneToMany(mappedBy = "categoria", cascade = CascadeType.ALL)
     @JsonIgnore
+    @Schema(hidden = true)
     private List<Juego> juegos;
     
     /**

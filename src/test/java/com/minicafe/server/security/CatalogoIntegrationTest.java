@@ -76,7 +76,7 @@ public class CatalogoIntegrationTest {
         mockMvc.perform(post("/juegos")
         .contentType(MediaType.APPLICATION_JSON)
         .content(objectMapper.writeValueAsString(nuevoJuego)))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.nombre").value("Juego de Prueba Unico"));
     }
     /**
@@ -118,7 +118,7 @@ public class CatalogoIntegrationTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content(objectMapper.writeValueAsString(j)))
                 .andExpect(status().isBadRequest())
-                .andExpect(content().string(containsString("La categoria especificada no existeix")));
+                .andExpect(content().string(containsString("Error: el juego debe tener un nombre de categoria valida")));
     }
     
     /**

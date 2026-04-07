@@ -6,6 +6,7 @@ package com.minicafe.server.security;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.minicafe.server.model.Rol;
 import com.minicafe.server.model.Usuario;
 import com.minicafe.server.repository.UsuarioRepository;
 import org.junit.jupiter.api.*;
@@ -53,7 +54,7 @@ public class AuthIntegrationTest {
         Usuario u = new Usuario();
         u.setNombre("nuevo_usuario_" + System.currentTimeMillis());
         u.setPassword("password123");
-        u.setRol("USER");
+        u.setRol(Rol.USER);
 
         mockMvc.perform(post("/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)

@@ -24,5 +24,10 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long>{
      */
     Optional<Usuario> findByNombre(String nombre);
     
+    /**
+     * Verifica si un nombre de usuario ya está registrado en el sistema.
+     * @param nombre El nombre de usuario a comprobar.
+     * @return true si el nombre ya está en uso.
+     */
     boolean existsByNombre(String nombre);
 }

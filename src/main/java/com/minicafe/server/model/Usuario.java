@@ -2,8 +2,10 @@
 
 package com.minicafe.server.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
+import lombok.Data;
+
 
 /**
  * Entidad que representa un usuario en el sistema.
@@ -12,28 +14,32 @@ import lombok.AllArgsConstructor;
  * @author Pablo
  * @version 1.0
  */
+@Data
 @Entity // Le dice a Spring: "Oye, crea una tabla en la BD para esto"
 @Table(name = "usuarios") // Nombfe de la tabla en Postgres
+@Schema(description = "Modelo que representa a un usuario del sistema")
 public class Usuario {
 
     /** Identificador unico autoincremental del usuario (Clave Primaria).*/
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY) // Se autoincrementa
+    @Schema(description = "ID único autogenerado")
     private Long id;
     
     /**Nombre del usuario para la auteticacion; Tiene que ser unico y no nulo.*/
     @Column(nullable = false, unique = true) // No puede ser nulo y no puede haber dos iguales
+    @Schema(description = "Nombre de acceso único", example = "pablo_admin")
     private String nombre;
     
     /**Contrasenya cifrada del usurio.*/
     @Column(nullable = false)
+    @Schema(description = "Contraseña (se guarda cifrada en BD)", example = "123456")
     private String password;
     
-    /**
-     * Rol del usuario en el sistema (ej: 'ADMIN' o 'USER').
-     * Determina el tipo de pantalla principal que vera el cliente.
-     */
-    private String rol; // Aqui guardaremos "ADMIN" o "USER"
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Schema(description = "Rol del usuario", example = "ADMIN")
+    private Rol rol;
     
     /**
      * Constructor necesario para la persistencia de datos con JPA.
@@ -79,10 +85,10 @@ public class Usuario {
      * Obtiene el rol.
      * @return El rol del usuario.
      */
-    public String getRol() { return rol; }
+    public Rol getRol() { return rol; }
     /**
      * Asigna un rol al usuario.
      * @param rol El nuevo rol del usuario ('ADMIN' o 'USER').
      */
-    public void setRol(String rol) { this.rol = rol; }
+    public void setRol(Rol rol) { this.rol = rol; }
 }
